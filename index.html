@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vitória França de Oliveira — Dados & Tax Technology</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --bg: #0d1117;
+    --bg2: #161b22;
+    --bg3: #21262d;
+    --border: rgba(48,54,61,0.9);
+    --text: #e6edf3;
+    --muted: #8b949e;
+    --accent: #7c3aed;
+    --accent2: #06b6d4;
+    --accent3: #10b981;
+    --accent4: #f59e0b;
+  }
+  html { scroll-behavior: smooth; }
+  body { background: var(--bg); color: var(--text); font-family: 'Segoe UI', system-ui, sans-serif; font-size: 15px; line-height: 1.6; }
+
+  /* NAV */
+  nav {
+    background: rgba(13,17,23,0.97);
+    border-bottom: 1px solid var(--border);
+    padding: 0 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 56px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    backdrop-filter: blur(8px);
+  }
+  .nav-logo { font-size: 15px; font-weight: 600; color: var(--text); display: flex; align-items: center; gap: 8px; text-decoration: none; }
+  .nav-logo span { color: var(--accent2); }
+  .nav-links { display: flex; gap: 1.5rem; }
+  .nav-links a { font-size: 13px; color: var(--muted); text-decoration: none; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--text); }
+  .hamburger { display: none; background: none; border: none; color: var(--muted); font-size: 22px; cursor: pointer; }
+
+  /* HERO */
+  .hero { padding: 5rem 2rem 4rem; max-width: 900px; margin: 0 auto; display: grid; grid-template-columns: 1fr auto; gap: 3rem; align-items: center; }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: rgba(124,58,237,0.12); border: 1px solid rgba(124,58,237,0.3);
+    border-radius: 20px; padding: 4px 14px; font-size: 12px; color: #a78bfa; margin-bottom: 1.5rem;
+  }
+  .pulse { width: 7px; height: 7px; border-radius: 50%; background: #a78bfa; animation: pulse 2s infinite; }
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.3} }
+  .hero h1 { font-size: 30px; font-weight: 700; line-height: 1.25; margin-bottom: 0.6rem; }
+  .hero h1 .grad { background: linear-gradient(135deg, #a78bfa, #06b6d4); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+  .hero-sub { color: var(--muted); font-size: 14px; margin-bottom: 0.5rem; max-width: 480px; }
+  .hero-loc { font-size: 12px; color: var(--muted); margin-bottom: 1.5rem; display: flex; align-items: center; gap: 5px; }
+  .hero-btns { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 2rem; }
+  .btn { display: inline-flex; align-items: center; gap: 6px; padding: 9px 18px; border-radius: 8px; font-size: 13px; font-weight: 500; cursor: pointer; transition: all 0.2s; text-decoration: none; border: 1px solid transparent; }
+  .btn-primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .btn-primary:hover { background: #6d28d9; }
+  .btn-outline { background: transparent; color: var(--text); border-color: var(--border); }
+  .btn-outline:hover { border-color: var(--accent2); color: var(--accent2); }
+  .stats { display: flex; gap: 2rem; }
+  .stat-n { font-size: 20px; font-weight: 700; color: var(--accent2); }
+  .stat-l { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
+  .avatar-wrap { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+  .avatar {
+    width: 110px; height: 110px; border-radius: 50%;
+    background: linear-gradient(135deg, #7c3aed, #06b6d4);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 36px; font-weight: 700; color: #fff;
+    border: 3px solid rgba(124,58,237,0.5);
+    flex-shrink: 0;
+  }
+  .available-badge { font-size: 11px; color: var(--accent3); background: rgba(16,185,129,0.1); border: 1px solid rgba(16,185,129,0.3); border-radius: 20px; padding: 3px 10px; white-space: nowrap; display: flex; align-items: center; gap: 5px; }
+  .avail-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent3); animation: pulse 2s infinite; }
+
+  /* SECTIONS */
+  section { padding: 4rem 2rem; max-width: 900px; margin: 0 auto; }
+  .section-label { font-size: 12px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 1.5rem; display: flex; align-items: center; gap: 10px; }
+  .section-label::after { content:''; flex:1; height:1px; background: var(--border); }
+  .divider { border: none; border-top: 1px solid var(--border); max-width: 900px; margin: 0 auto; }
+
+  /* SOBRE */
+  .sobre-card { background: var(--bg2); border: 1px solid var(--border); border-radius: 12px; padding: 1.75rem; border-left: 3px solid var(--accent2); }
+  .sobre-card p { font-size: 14px; color: var(--muted); line-height: 1.8; }
+
+  /* SKILLS */
+  .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+  .skill-card { background: var(--bg2); border: 1px solid var(--border); border-radius: 8px; padding: 14px; transition: border-color 0.2s; }
+  .skill-card:hover { border-color: var(--accent); }
+  .skill-top { display: flex; align-items: center; gap: 7px; font-size: 13px; font-weight: 500; margin-bottom: 10px; }
+  .skill-dot { width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0; }
+  .skill-bar-bg { background: var(--bg3); border-radius: 4px; height: 4px; }
+  .skill-bar { height: 4px; border-radius: 4px; }
+  .skill-lvl { font-size: 10px; color: var(--muted); margin-top: 6px; }
+
+  /* PROJETOS */
+  .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+  .proj-card { background: var(--bg2); border: 1px solid var(--border); border-radius: 10px; padding: 1.25rem; transition: border-color 0.25s, transform 0.2s; }
+  .proj-card:hover { border-color: var(--accent); transform: translateY(-3px); }
+  .proj-lang { display: flex; align-items: center; gap: 6px; font-size: 11px; color: var(--muted); margin-bottom: 10px; }
+  .lang-dot { width: 8px; height: 8px; border-radius: 50%; }
+  .proj-title { font-size: 14px; font-weight: 600; color: var(--accent2); margin-bottom: 6px; }
+  .proj-desc { font-size: 12px; color: var(--muted); line-height: 1.6; margin-bottom: 12px; }
+  .proj-tags { display: flex; flex-wrap: wrap; gap: 5px; }
+  .tag { font-size: 10px; padding: 3px 9px; border-radius: 20px; border: 1px solid; }
+  .tag-py  { color: #60a5fa; border-color: rgba(96,165,250,0.3); background: rgba(96,165,250,0.08); }
+  .tag-sql { color: #34d399; border-color: rgba(52,211,153,0.3); background: rgba(52,211,153,0.08); }
+  .tag-viz { color: #f59e0b; border-color: rgba(245,158,11,0.3); background: rgba(245,158,11,0.08); }
+  .tag-data{ color: #a78bfa; border-color: rgba(167,139,250,0.3); background: rgba(167,139,250,0.08); }
+  .tag-alx { color: #fb923c; border-color: rgba(251,146,60,0.3); background: rgba(251,146,60,0.08); }
+  .proj-link { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; color: var(--accent2); text-decoration: none; margin-top: 10px; }
+  .proj-link:hover { text-decoration: underline; }
+  .proj-wip { border-style: dashed; opacity: 0.6; }
+
+  /* EXPERIÊNCIA */
+  .exp-list { display: flex; flex-direction: column; gap: 14px; }
+  .exp-card { background: var(--bg2); border: 1px solid var(--border); border-left: 3px solid var(--accent); border-radius: 10px; padding: 1.25rem 1.5rem; }
+  .exp-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; flex-wrap: wrap; }
+  .exp-role { font-size: 14px; font-weight: 600; color: var(--text); }
+  .exp-period { font-size: 11px; color: var(--muted); white-space: nowrap; }
+  .exp-company { font-size: 13px; color: var(--accent2); margin: 4px 0 10px; }
+  .exp-bullets { font-size: 12px; color: var(--muted); line-height: 1.7; padding-left: 1rem; }
+  .exp-bullets li { margin-bottom: 4px; }
+
+  /* FORMAÇÃO */
+  .edu-card { background: var(--bg2); border: 1px solid var(--border); border-left: 3px solid var(--accent2); border-radius: 10px; padding: 1.25rem 1.5rem; }
+  .edu-course { font-size: 14px; font-weight: 600; color: var(--text); }
+  .edu-uni { font-size: 13px; color: var(--accent2); margin: 3px 0; }
+  .edu-period { font-size: 12px; color: var(--muted); }
+  .idiomas { display: flex; gap: 10px; margin-top: 1rem; flex-wrap: wrap; }
+  .idioma-badge { font-size: 12px; padding: 5px 12px; border-radius: 20px; background: var(--bg3); border: 1px solid var(--border); color: var(--muted); }
+
+  /* CONTATO */
+  .contact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; }
+  .contact-card { background: var(--bg2); border: 1px solid var(--border); border-radius: 8px; padding: 14px 16px; display: flex; align-items: center; gap: 12px; text-decoration: none; transition: border-color 0.2s; }
+  .contact-card:hover { border-color: var(--accent2); }
+  .contact-icon { width: 38px; height: 38px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 20px; flex-shrink: 0; }
+  .contact-label { font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
+  .contact-val { font-size: 13px; color: var(--text); font-weight: 500; word-break: break-all; }
+
+  footer { border-top: 1px solid var(--border); text-align: center; padding: 2rem; font-size: 12px; color: var(--muted); }
+
+  @media (max-width: 640px) {
+    .hero { grid-template-columns: 1fr; gap: 1.5rem; text-align: center; padding: 3rem 1.25rem 2rem; }
+    .hero-badge, .hero-loc, .stats { justify-content: center; }
+    .hero-btns { justify-content: center; }
+    .avatar-wrap { order: -1; align-items: center; }
+    .nav-links { display: none; }
+    .hamburger { display: block; }
+    section { padding: 2.5rem 1.25rem; }
+    .skills-grid, .projects-grid, .contact-grid { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--accent2)"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg> vitória.<span>dev</span></a>
+  <div class="nav-links">
+    <a href="#sobre">sobre</a>
+    <a href="#skills">habilidades</a>
+    <a href="#projetos">projetos</a>
+    <a href="#experiencia">experiência</a>
+    <a href="#contato">contato</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div>
+
+    <h1>Olá, sou<br><span class="grad">Vitória França</span> 👋</h1>
+    <p class="hero-sub">Analista de Dados | Tax Technology — automação de processos, análise de dados fiscais e Power Platform.</p>
+    <p class="hero-loc">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+      São Paulo, SP &nbsp;·&nbsp; Inglês intermediário
+    </p>
+    <div class="hero-btns">
+      <a class="btn btn-primary" href="https://linkedin.com/in/vitoriafo" target="_blank">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
+        LinkedIn
+      </a>
+      <a class="btn btn-outline" href="https://github.com/vitoriafo" target="_blank">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+        GitHub
+      </a>
+      <a class="btn btn-outline" href="mailto:vitoriafdol@gmail.com">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        E-mail
+      </a>
+    </div>
+    <div class="stats">
+      <div><div class="stat-n">2+</div><div class="stat-l">anos de XP</div></div>
+      <div><div class="stat-n">9+</div><div class="stat-l">tecnologias</div></div>
+      <div><div class="stat-n">2026</div><div class="stat-l">formatura ADS</div></div>
+    </div>
+  </div>
+  <div class="avatar-wrap">
+    <div class="avatar">VF</div>
+
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- SOBRE -->
+<section id="sobre">
+  <div class="section-label">sobre mim</div>
+  <div class="sobre-card">
+    <p>
+      Formanda em Análise e Desenvolvimento de Sistemas (UNINTER, 2026), atuo como Trainee em Tax Technology na Tax BI. Trabalho com processamento de grandes bases fiscais (SPED, e-CAC, ReceitaNet BX), automação de fluxos em Alteryx e Power Automate, e apoio à tomada de decisão baseada em dados para grandes clientes corporativos.
+      <br><br>
+      Anteriormente, no estágio na Dow Brasil, desenvolvi automações em Alteryx, administrei o SharePoint para +50 usuários e participei de projetos com SAP, Synchro e OneSource. Tenho forte interesse em dados, analytics e automação, com foco em SQL e Python como pilares do meu desenvolvimento técnico.
+    </p>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-label">habilidades técnicas</div>
+  <div class="skills-grid">
+    <div class="skill-card">
+      <div class="skill-top"><span class="skill-dot" style="background:#3b82f6"></span>Python</div>
+      <div class="skill-bar-bg"><div class="skill-bar" style="width:55%;background:#3b82f6"></div></div>
+      <div class="skill-lvl">intermediário</div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-top"><span class="skill-dot" style="background:#22c55e"></span>SQL</div>
+      <div class="skill-bar-bg"><div class="skill-bar" style="width:60%;background:#22c55e"></div></div>
+      <div class="skill-lvl">intermediário</div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-top"><span class="skill-dot" style="background:#f59e0b"></span>Alteryx</div>
+      <div class="skill-bar-bg"><div class="skill-bar" style="width:65%;background:#f59e0b"></div></div>
+      <div class="skill-lvl">intermediário</div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-top"><span class="skill-dot" style="background:#a78bfa"></span>Power Automate</div>
+      <div class="skill-bar-bg"><div class="skill-bar" style="width:65%;background:#a78bfa"></div></div>
+      <div class="skill-lvl">intermediário</div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-top"><span class="skill-dot" style="background:#fb923c"></span>Power BI</div>
+      <div class="skill-bar-bg"><div class="skill-bar" style="width:45%;background:#fb923c"></div></div>
+      <div class="skill-lvl">básico / intermediário</div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-top"><span class="skill-dot" style="background:#818cf8"></span>Power Apps</div>
+      <div class="skill-bar-bg"><div class="skill-bar" style="width:40%;background:#818cf8"></div></div>
+      <div class="skill-lvl">básico / intermediário</div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-top"><span class="skill-dot" style="background:#06b6d4"></span>SharePoint</div>
+      <div class="skill-bar-bg"><div class="skill-bar" style="width:60%;background:#06b6d4"></div></div>
+      <div class="skill-lvl">intermediário</div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-top"><span class="skill-dot" style="background:#84cc16"></span>Excel Avançado</div>
+      <div class="skill-bar-bg"><div class="skill-bar" style="width:70%;background:#84cc16"></div></div>
+      <div class="skill-lvl">avançado</div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-top"><span class="skill-dot" style="background:#ef4444"></span>SAP</div>
+      <div class="skill-bar-bg"><div class="skill-bar" style="width:40%;background:#ef4444"></div></div>
+      <div class="skill-lvl">básico / intermediário</div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- PROJETOS -->
+<section id="projetos">
+  <div class="section-label">projetos</div>
+  <div class="projects-grid">
+
+    <div class="proj-card">
+      <div class="proj-lang"><span class="lang-dot" style="background:#3b82f6"></span>Python · Streamlit</div>
+      <div class="proj-title">EcoTech — Plataforma de Sustentabilidade</div>
+      <div class="proj-desc">Plataforma gamificada com sistema de streaks, conquistas desbloqueáveis, quiz rotativo e histórico de atividades. Construída com Streamlit e Supabase/PostgreSQL como banco de dados.</div>
+      <div class="proj-tags">
+        <span class="tag tag-py">Python</span>
+        <span class="tag tag-sql">PostgreSQL</span>
+        <span class="tag tag-viz">Streamlit</span>
+        <span class="tag tag-data">Supabase</span>
+      </div>
+      <a class="proj-link" href="https://github.com/vitoriafo" target="_blank">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+        ver no GitHub →
+      </a>
+    </div>
+
+    <div class="proj-card proj-wip">
+      <div class="proj-lang"><span class="lang-dot" style="background:#22c55e"></span>Em construção</div>
+      <div class="proj-title">Dashboard de Análise Financeira</div>
+      <div class="proj-desc">Análise exploratória de dados financeiros abertos com Python, Pandas e visualizações interativas. Projeto planejado para o portfólio.</div>
+      <div class="proj-tags">
+        <span class="tag tag-py">Python</span>
+        <span class="tag tag-sql">Pandas</span>
+        <span class="tag tag-viz">Power BI</span>
+      </div>
+    </div>
+
+    <div class="proj-card proj-wip">
+      <div class="proj-lang"><span class="lang-dot" style="background:#f59e0b"></span>Em construção</div>
+      <div class="proj-title">Pipeline ETL de Dados Fiscais</div>
+      <div class="proj-desc">Pipeline de extração, transformação e carga de dados SPED com Python e SQL, demonstrando habilidades de Tax Technology aplicadas a dados.</div>
+      <div class="proj-tags">
+        <span class="tag tag-py">Python</span>
+        <span class="tag tag-sql">SQL</span>
+        <span class="tag tag-alx">SPED/EFD</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- EXPERIÊNCIA -->
+<section id="experiencia">
+  <div class="section-label">experiência profissional</div>
+  <div class="exp-list">
+
+    <div class="exp-card">
+      <div class="exp-header">
+        <div class="exp-role">Trainee — Tax Technology</div>
+        <div class="exp-period">2026 – Atual</div>
+      </div>
+      <div class="exp-company">Tax BI Consultoria · São Paulo, SP</div>
+      <ul class="exp-bullets">
+        <li>Processamento de grandes bases fiscais com Alteryx e SQL.</li>
+        <li>Análise de SPED, e-CAC e ReceitaNet BX para identificação de créditos tributários.</li>
+        <li>Apoio à tomada de decisão baseada em dados para grandes clientes corporativos.</li>
+        <li>Automação de fluxos de validação de arquivos PVA com Power Automate Desktop.</li>
+      </ul>
+    </div>
+
+    <div class="exp-card">
+      <div class="exp-header">
+        <div class="exp-role">Estagiária — Tax IT</div>
+        <div class="exp-period">2024 – 2026</div>
+      </div>
+      <div class="exp-company">Dow Brasil · São Paulo, SP</div>
+      <ul class="exp-bullets">
+        <li>Desenvolvimento de automações em Alteryx para processos fiscais.</li>
+        <li>Administração de SharePoint para mais de 50 usuários internos.</li>
+        <li>Projetos com Power Automate, SAP, Synchro e OneSource.</li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- FORMAÇÃO -->
+<section id="formacao">
+  <div class="section-label">formação & idiomas</div>
+  <div class="edu-card">
+    <div class="edu-course">Análise e Desenvolvimento de Sistemas (ADS)</div>
+    <div class="edu-uni">UNINTER</div>
+    <div class="edu-period">2023 – 2026</div>
+  </div>
+  <div class="idiomas">
+    <span class="idioma-badge">🇧🇷 Português — Nativo</span>
+    <span class="idioma-badge">🇺🇸 Inglês — Intermediário</span>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- CONTATO -->
+<section id="contato">
+  <div class="section-label">contato</div>
+  <div class="contact-grid">
+    <a class="contact-card" href="https://linkedin.com/in/vitoriafo" target="_blank">
+      <div class="contact-icon" style="background:rgba(96,165,250,0.12)">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="#60a5fa"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
+      </div>
+      <div>
+        <div class="contact-label">LinkedIn</div>
+        <div class="contact-val">linkedin.com/in/vitoriafo</div>
+      </div>
+    </a>
+    <a class="contact-card" href="https://github.com/vitoriafo" target="_blank">
+      <div class="contact-icon" style="background:rgba(167,139,250,0.12)">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="#a78bfa"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+      </div>
+      <div>
+        <div class="contact-label">GitHub</div>
+        <div class="contact-val">github.com/vitoriafo</div>
+      </div>
+    </a>
+    <a class="contact-card" href="mailto:vitoriafdol@gmail.com">
+      <div class="contact-icon" style="background:rgba(52,211,153,0.12)">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+      </div>
+      <div>
+        <div class="contact-label">E-mail</div>
+        <div class="contact-val">vitoriafdol@gmail.com</div>
+      </div>
+    </a>
+    <a class="contact-card" href="tel:11977781517">
+      <div class="contact-icon" style="background:rgba(245,158,11,0.12)">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.67A2 2 0 012 1h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 8.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+      </div>
+      <div>
+        <div class="contact-label">Telefone</div>
+        <div class="contact-val">(11) 97778-1517</div>
+      </div>
+    </a>
+  </div>
+</section>
+
+<footer>
+  feito com 💜 por <strong>Vitória França de Oliveira</strong> · São Paulo, SP · 2026
+</footer>
+
+</body>
+</html>
